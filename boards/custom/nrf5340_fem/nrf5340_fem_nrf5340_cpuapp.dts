@@ -1,0 +1,78 @@
+/*
+ * Copyright (c) 2024
+ * SPDX-License-Identifier: Apache-2.0
+ *
+ * Custom nRF5340 board with nRF21540 FEM - Application Core
+ * RTT only - no UART
+ *
+ * Configuration:
+ *   - VDDH disabled (LDO mode only)
+ *   - HFXO: external load capacitors
+ *   - LFXO: external load capacitors
+ */
+
+/dts-v1/;
+#include <nordic/nrf5340_cpuapp_qkaa.dtsi>
+#include "nrf5340_fem_nrf5340_cpuapp-pinctrl.dtsi"
+#include <zephyr/dt-bindings/regulator/nrf5x.h>
+
+/ {
+	model = "Custom nRF5340 with nRF21540 FEM (cpuapp)";
+	compatible = "custom,nrf5340-fem-cpuapp";
+
+	chosen {
+		zephyr,sram = &sram0_image;
+		zephyr,flash = &flash0;
+		zephyr,code-partition = &slot0_partition;
+		zephyr,sram-secure-partition = &sram0_s;
+		zephyr,sram-non-secure-partition = &sram0_ns;
+	};
+
+	aliases {
+		watchdog0 = &wdt0;
+	};
+};
+
+&gpiote {
+	status = "okay";
+};
+
+&gpio0 {
+	status = "okay";
+};
+
+&gpio1 {
+	status = "okay";
+};
+
+/* HFXO with external load capacitors */
+&hfxo {
+	status = "okay";
+	load-capacitors = "external";
+};
+
+/* LFXO with external load capacitors */
+&lfxo {
+	status = "okay";
+	load-capacitors = "external";
+};
+
+/* Main regulator - LDO mode (VDDH disabled) */
+&vregmain {
+	status = "okay";
+	regulator-initial-mode = <NRF5X_REG_MODE_LDO>;
+};
+
+/* Radio regulator - LDO mode (VDDH disabled) */
+&vregradio {
+	status = "okay";
+	regulator-initial-mode = <NRF5X_REG_MODE_LDO>;
+};
+
+/* High voltage regulator disabled */
+&vregh {
+	status = "disabled";
+};
+
+/* Include default partitions and SRAM configuration */
+#include <nordic/nrf5340_cpuapp_partition.dtsi>

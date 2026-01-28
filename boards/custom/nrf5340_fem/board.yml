@@ -1,0 +1,6 @@
+board:
+  name: nrf5340_fem
+  full_name: Custom nRF5340 with nRF21540 FEM
+  vendor: nordic
+  socs:
+    - name: nrf5340
